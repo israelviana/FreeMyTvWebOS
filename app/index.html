@@ -952,6 +952,188 @@
             color: rgba(255, 255, 255, 0.4);
             margin-top: 6px;
         }
+
+        /* ===================== meu-layout: tela do mockup (cinema + painel da casa) ===================== */
+        .backdrop { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+        .backdrop svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .bd-sky1 { stop-color: #141A3A; } .bd-sky2 { stop-color: #3A2A5C; } .bd-sky3 { stop-color: #7A3F5E; }
+        .bd-moon { fill: #FBE3C0; } .bd-m1 { fill: #3B2754; } .bd-m2 { fill: #2A1D42; } .bd-m3 { fill: #1A1530; }
+        .bd-stars { fill: #ffffff; opacity: 0.7; }
+        .backdrop-scrim {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(10,13,22,0.92) 0%, rgba(10,13,22,0.55) 40%, rgba(10,13,22,0.05) 62%, rgba(10,13,22,0.7) 100%),
+                        linear-gradient(0deg, rgba(10,13,22,1) 0%, rgba(10,13,22,0.9) 35%, rgba(10,13,22,0) 62%);
+        }
+        .theme-oled .backdrop { display: none; }
+
+        /* Estrutura: topo, coluna principal e painel lateral */
+        .container { padding: 40px 64px 36px; justify-content: flex-start; }
+        header { height: 56px; flex-shrink: 0; }
+        .main-row { flex: 1; min-height: 0; display: flex; margin-top: 24px; }
+        .main-left { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .side-panel { width: 440px; flex-shrink: 0; margin-left: 48px; display: flex; flex-direction: column; }
+
+        /* Topo */
+        .brand-logo { width: 40px; height: 40px; }
+        .brand-title { font-size: 26px; }
+        #themeBadge { display: none; }
+        .brand-logo { display: none; }
+        .brand-title { letter-spacing: 0; }
+        .greet-small { font-size: 18px; font-weight: 600; color: var(--text-secondary); margin-bottom: 2px; }
+        .welcome-text { font-size: 34px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.1; }
+        .header-info .header-btn { font-size: 17px; padding: 10px 18px; border-radius: 22px; }
+        .clock { font-size: 44px; font-weight: 700; letter-spacing: -1px; color: var(--text-primary); }
+        .date { font-size: 22px; }
+
+        /* Destaque */
+        .hero-shelf { flex: 1; height: auto; min-height: 0; justify-content: flex-end; position: relative; padding-bottom: 28px; padding-right: 250px; }
+        .hero-tag { font-size: 17px; letter-spacing: 3px; margin-bottom: 14px; }
+        .hero-title { font-size: 68px; font-weight: 800; letter-spacing: -2px; margin-bottom: 14px; }
+        .hero-desc { font-size: 21px; max-width: 760px; }
+        .hero-art {
+            position: absolute; right: 0; bottom: 28px; width: 200px; height: 300px; max-height: 100%;
+            border-radius: 16px; background-color: #1a2030; background-size: cover; background-position: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6); opacity: 0; transform: translateY(12px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .hero-art.show { opacity: 1; transform: none; }
+
+        /* Seus apps: blocos coloridos com o logo */
+        .shelf-wrapper,
+        :root.perf-mode .shelf-wrapper,
+        body.perf-mode .shelf-wrapper {
+            background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+            border: 0; border-radius: 0; padding: 0; box-shadow: none;
+        }
+        .shelf-top-bar, .picks-top-bar { margin-bottom: 14px; }
+        .shelf-header, .picks-header { font-size: 22px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-primary); }
+        .shelf-hint, .picks-source-badge { font-size: 15px; }
+        .shelf-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 16px; }
+        .app-tile { height: 116px; flex: 0 0 calc((100% - 16px * 8) / 9); border-radius: 16px; overflow: hidden; border: 0; background: rgba(255,255,255,0.06); }
+        .app-icon { bottom: 0; border-radius: 0; }
+        .app-label { display: none; }
+        .app-tile.show-label .app-icon, .add-tile .app-icon { bottom: 34px; }
+        .app-tile.show-label .app-label, .add-tile .app-label { display: block; height: 34px; line-height: 34px; font-size: 14px; }
+        .app-art-fallback { font-size: 19px; overflow-wrap: normal; word-break: normal; padding: 8px; }
+        .app-tile:hover, .app-tile:focus, .app-tile.focused {
+            transform: scale(1.07) translateZ(0);
+            box-shadow: 0 0 0 4px var(--accent), 0 18px 36px rgba(0,0,0,0.55);
+            background: rgba(255,255,255,0.1);
+        }
+        .add-tile { background: transparent; border: 2px dashed rgba(255,255,255,0.3); }
+        .add-tile .app-icon { background: transparent; color: var(--accent); }
+        .add-tile .app-icon svg { width: 40px; height: 40px; }
+
+        /* Em alta: fileira de pôsteres */
+        .picks-section { margin-top: 26px; }
+        .picks-tab { font-size: 14px; padding: 8px 18px; text-transform: none; letter-spacing: 0; }
+        .picks-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px; }
+        .pick-card { min-width: 0; }
+        .pick-meta { width: 100%; overflow: hidden; }
+        .weather-hours:empty { display: none; }
+        .pick-card,
+        .pick-card:hover, .pick-card:focus, .pick-card.focused {
+            height: auto; flex: 0 0 calc((100% - 18px * 7) / 8);
+            flex-direction: column; background: none; border: 0; border-radius: 12px; box-shadow: none; overflow: visible;
+        }
+        .pick-card:hover, .pick-card:focus, .pick-card.focused { transform: scale(1.05) translateZ(0); }
+        .pick-poster { width: 100%; height: 200px; border-radius: 12px; }
+        .pick-card.focused .pick-poster, .pick-card:hover .pick-poster { box-shadow: 0 0 0 4px var(--accent), 0 15px 35px rgba(0,0,0,0.5); }
+        .pick-meta { padding: 10px 2px 0; }
+        .pick-badge { display: none; }
+        .pick-title { font-size: 16px; }
+        .pick-service { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Painel lateral */
+        .side-card {
+            padding: 22px 26px; border-radius: 20px; margin-bottom: 18px;
+            background: rgba(22,27,38,0.82); border: 1px solid rgba(255,255,255,0.08);
+        }
+        .side-row { display: flex; align-items: center; justify-content: space-between; }
+        .side-title { display: flex; align-items: center; font-size: 20px; font-weight: 600; }
+        .side-title svg { width: 24px; height: 24px; margin-right: 12px; }
+        .side-icon { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .weather-card { cursor: pointer; outline: none; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .weather-card.focused, .weather-card:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); transform: scale(1.02); }
+        .weather-card .weather-sub { font-size: 17px; font-weight: 600; color: var(--text-secondary); }
+        #weatherIcon { font-size: 28px; }
+        .weather-now { display: flex; align-items: baseline; margin-top: 10px; }
+        .weather-temp { font-size: 68px; font-weight: 800; letter-spacing: -2px; line-height: 1; margin-right: 14px; }
+        .weather-cond { font-size: 20px; color: var(--text-secondary); }
+        #weatherText { display: none; }
+        .weather-hours { display: flex; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+        .weather-hour { flex: 1; text-align: center; }
+        .weather-hour span { display: block; }
+        .weather-hour .wh-time { font-size: 14px; color: var(--text-secondary); }
+        .weather-hour .wh-icon { font-size: 20px; margin: 4px 0; }
+        .weather-hour .wh-temp { font-size: 17px; font-weight: 600; }
+        .ha-status { font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 12px; background: rgba(255,255,255,0.08); color: var(--text-secondary); }
+        .ha-body { margin-top: 16px; opacity: 0.5; }
+        .swatches { display: flex; }
+        .swatches span { width: 40px; height: 40px; border-radius: 20px; margin-right: 10px; border: 1px solid rgba(255,255,255,0.15); }
+        .meter { display: flex; align-items: center; font-size: 15px; color: var(--text-secondary); margin-top: 12px; }
+        .meter b { font-weight: 400; width: 64px; }
+        .meter i { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.12); margin-right: 12px; }
+        .meter em { font-style: normal; width: 40px; text-align: right; }
+        .scene-chips { display: flex; }
+        .scene-chips span { flex: 1; height: 64px; border-radius: 14px; margin-right: 10px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
+        .scene-chips span:last-child, .swatches span:last-child { margin-right: 0; }
+        .ha-hint { font-size: 14px; color: var(--text-secondary); text-align: center; }
+        .ha-on .ha-body { opacity: 1; }
+        .ha-on .ha-status { background: rgba(74,222,128,0.16); color: #7EE0A1; }
+        .ha-off .ha-body { opacity: 0.75; }
+        .ha-error .ha-status { background: rgba(255,120,120,0.16); color: #FF9A9A; }
+        .ha-btn { cursor: pointer; outline: none; padding: 0; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .ha-btn.focused, .ha-btn:hover { transform: scale(1.12); box-shadow: 0 0 0 3px var(--accent); }
+        .ha-switch { position: relative; width: 60px; height: 34px; border-radius: 17px; border: 0; background: rgba(255,255,255,0.16); margin-left: 12px; }
+        .ha-switch span { position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 13px; background: #fff; transition: left 0.2s ease; }
+        .ha-switch[aria-pressed="true"] { background: var(--accent); }
+        .ha-switch[aria-pressed="true"] span { left: 30px; }
+        .side-row-right { display: flex; align-items: center; }
+        .swatches button { width: 40px; height: 40px; border-radius: 20px; margin-right: 10px; border: 1px solid rgba(255,255,255,0.15); }
+        .step-btn { width: 36px; height: 36px; border-radius: 18px; border: 0; background: rgba(255,255,255,0.1); color: var(--text-primary); font-size: 20px; font-weight: 700; line-height: 36px; margin-right: 12px; }
+        .meter i u { display: block; height: 8px; border-radius: 4px; background: var(--accent); width: 0; }
+        .meter i u.warn { background: #FFB454; }
+        .theme-light .ha-switch { background: rgba(16,20,30,0.15); }
+        .theme-light .step-btn { background: rgba(16,20,30,0.08); }
+        .theme-light .swatches button { border-color: rgba(16,20,30,0.2); }
+        .theme-light .ha-on .ha-status { background: rgba(21,128,61,0.12); color: #15803D; }
+        .theme-light .ha-error .ha-status { background: rgba(200,40,40,0.1); color: #B42318; }
+
+        /* Tema claro: só a tela principal fica clara; menus, gaveta e avisos continuam escuros. */
+        html.theme-light { background-color: #F4F5F8; }
+        body.theme-light { --bg-gradient: linear-gradient(180deg, #EEF2F8 0%, #F7F3EF 100%); background-color: #F4F5F8; }
+        .theme-light .container {
+            --text-primary: #12151C; --text-secondary: rgba(18,21,28,0.68);
+            --glass-border: rgba(16,20,30,0.14); --glass-focus-border: #12151C; --accent: #2F6FE0;
+            color: var(--text-primary);
+        }
+        .theme-light .bd-sky1 { stop-color: #BFD8F5; } .theme-light .bd-sky2 { stop-color: #F3D9C9; } .theme-light .bd-sky3 { stop-color: #F7C9A8; }
+        .theme-light .bd-moon { fill: #FFF6E6; } .theme-light .bd-m1 { fill: #C9BEDF; } .theme-light .bd-m2 { fill: #B3A7D1; } .theme-light .bd-m3 { fill: #9D90C2; }
+        .theme-light .bd-stars { opacity: 0; }
+        .theme-light .backdrop-scrim {
+            background: linear-gradient(90deg, rgba(244,245,248,0.92) 0%, rgba(244,245,248,0.55) 40%, rgba(244,245,248,0.05) 62%, rgba(244,245,248,0.7) 100%),
+                        linear-gradient(0deg, rgba(244,245,248,1) 0%, rgba(244,245,248,0.9) 35%, rgba(244,245,248,0) 62%);
+        }
+        .theme-light .ambient-glow { opacity: 0.45; }
+        .theme-light .header-btn,
+        body.theme-light.perf-mode .header-btn, :root.theme-light.perf-mode .header-btn { background: rgba(255,255,255,0.75); }
+        .theme-light .header-btn.focused, .theme-light .header-btn:hover { background: #ffffff; box-shadow: 0 8px 24px rgba(16,20,30,0.15); }
+        .theme-light .app-tile { background: #ffffff; box-shadow: 0 0 0 1px rgba(16,20,30,0.1); }
+        .theme-light .app-tile.focused, .theme-light .app-tile:hover { background: #ffffff; box-shadow: 0 0 0 4px var(--accent), 0 18px 36px rgba(16,20,30,0.18); }
+        .theme-light .add-tile { background: transparent; box-shadow: none; border-color: rgba(16,20,30,0.25); }
+        .theme-light .app-tile.moving { outline-color: #12151C; }
+        .theme-light .picks-tab { background: rgba(255,255,255,0.7); }
+        .theme-light .picks-tab.active { background: rgba(47,111,224,0.15); border-color: #2F6FE0; }
+        .theme-light .pick-poster { background-color: #E3E6EC; }
+        .theme-light .pick-card.focused .pick-poster, .theme-light .pick-card:hover .pick-poster { box-shadow: 0 0 0 4px var(--accent), 0 15px 35px rgba(16,20,30,0.18); }
+        .theme-light .hero-art { box-shadow: 0 30px 60px rgba(16,20,30,0.25); }
+        .theme-light .side-card { background: rgba(255,255,255,0.9); border-color: rgba(16,20,30,0.08); }
+        .theme-light .weather-hours { border-top-color: rgba(16,20,30,0.08); }
+        .theme-light .ha-status, .theme-light .scene-chips span { background: rgba(16,20,30,0.06); }
+        .theme-light .meter i { background: rgba(16,20,30,0.1); }
+        .theme-light .swatches span { border-color: rgba(16,20,30,0.2); }
+
     </style>
     <script>
         // CSS custom properties need Chromium 49+; webOS 3.x ships Chromium 38.
@@ -1014,6 +1196,7 @@
                 var t = localStorage.getItem('fmtv_theme');
                 if (t === 'oled') document.documentElement.classList.add('theme-oled');
                 else if (t === 'day') document.documentElement.classList.add('theme-day');
+                else if (t === 'light') document.documentElement.classList.add('theme-light');
                 var p = localStorage.getItem('fmtv_perf_mode');
                 if (p === 'high') document.documentElement.classList.add('perf-mode');
             } catch (e) {}
@@ -1021,6 +1204,22 @@
     </script>
 </head>
 <body>
+    <div class="backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <linearGradient id="bdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bd-sky1"/><stop offset="0.6" class="bd-sky2"/><stop offset="1" class="bd-sky3"/></linearGradient>
+                <radialGradient id="bdGlow"><stop offset="0" stop-color="#FFD6A0" stop-opacity="0.5"/><stop offset="1" stop-color="#FFD6A0" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="1920" height="1080" fill="url(#bdSky)"/>
+            <circle cx="1170" cy="300" r="330" fill="url(#bdGlow)"/>
+            <circle cx="1170" cy="300" r="130" class="bd-moon"/>
+            <g class="bd-stars"><circle cx="820" cy="120" r="2"/><circle cx="960" cy="210" r="1.5"/><circle cx="1420" cy="140" r="2"/><circle cx="1560" cy="260" r="1.5"/><circle cx="1010" cy="80" r="1.5"/><circle cx="700" cy="300" r="1.5"/></g>
+            <path class="bd-m1" d="M0 640 L260 520 L470 610 L720 470 L960 590 L1180 450 L1420 580 L1660 490 L1920 600 L1920 1080 L0 1080 Z"/>
+            <path class="bd-m2" d="M0 740 L300 640 L560 720 L820 600 L1080 710 L1330 620 L1600 720 L1920 650 L1920 1080 L0 1080 Z"/>
+            <path class="bd-m3" d="M0 850 L380 770 L700 830 L1020 760 L1340 840 L1660 780 L1920 830 L1920 1080 L0 1080 Z"/>
+        </svg>
+        <div class="backdrop-scrim"></div>
+    </div>
     <div class="ambient-glow" id="ambientGlow"></div>
     <div class="toast-msg" id="toastMsg" role="status" aria-live="polite">Launching...</div>
 
@@ -1031,20 +1230,16 @@
                 <div class="brand-logo">
                     <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
                 </div>
-                <div class="brand-title">Free My TV</div>
+                <div class="brand-title"><div class="greet-small" id="greeting">Good evening</div><div class="welcome-text" id="welcomeText">Welcome</div></div>
                 <div class="tag-pill" id="themeBadge">60 FPS • Onboard</div>
             </div>
             <div class="header-info">
+                <button class="header-btn nav-item" id="themeToggleBtn" data-tag="Theme" data-title="Switch theme" data-desc="Toggle between the light and dark themes.">
+                    <span id="themeToggleLabel">☀️ Light</span>
+                </button>
                 <button class="header-btn nav-item" id="customizeBtn" data-tag="Personalize" data-title="Customize Shelf & Settings" data-desc="Choose which installed TV apps appear on your shelf, configure weather city, and TMDB key.">
                     <span>⚙️ Customize</span>
                 </button>
-                <div class="weather-widget nav-item" id="weatherWidget" data-tag="Live Forecast" data-title="Local Weather & Sunset" data-desc="Live temperature and sky conditions powered by Open-Meteo.">
-                    <span id="weatherIcon">☀️</span>
-                    <div>
-                        <div id="weatherText">Loading...</div>
-                        <div class="weather-sub" id="weatherSub">Auto-detecting</div>
-                    </div>
-                </div>
                 <div class="clock-group">
                     <div class="date" id="dateText">Mon, Oct 19</div>
                     <div class="clock" id="clockText">20:30</div>
@@ -1052,10 +1247,14 @@
             </div>
         </header>
 
+        <div class="main-row">
+        <div class="main-left">
+
         <!-- Top Shelf (Hero Preview) -->
         <div class="hero-shelf">
             <div class="hero-tag" id="heroTag">App Launcher</div>
             <div class="hero-title" id="heroTitle">Clean & Ad-Free Home</div>
+            <div class="hero-art" id="heroArt" aria-hidden="true"></div>
             <div class="hero-desc" id="heroDesc">Navigate smoothly with Magic Remote D-Pad or pointer. Launch apps in 100ms with zero ads.</div>
         </div>
 
@@ -1085,6 +1284,65 @@
             </div>
             <div class="picks-grid" id="picksGrid"></div>
         </div>
+
+        </div>
+
+        <!-- Painel lateral -->
+        <aside class="side-panel">
+            <div class="side-card weather-card nav-item" id="weatherWidget" data-tag="Live Forecast" data-title="Local Weather & Sunset" data-desc="Live temperature and sky conditions powered by Open-Meteo.">
+                <div class="side-row">
+                    <span class="weather-sub" id="weatherSub">Auto-detecting</span>
+                    <span id="weatherIcon">☀️</span>
+                </div>
+                <div class="weather-now">
+                    <span class="weather-temp" id="weatherTemp">--°</span>
+                    <span class="weather-cond" id="weatherCond"></span>
+                </div>
+                <div id="weatherText">Loading...</div>
+                <div class="weather-hours" id="weatherHours"></div>
+            </div>
+
+            <div class="side-card" id="haLightCard">
+                <div class="side-row">
+                    <span class="side-title"><svg viewBox="0 0 24 24" class="side-icon" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span id="haLightName">Bedroom light</span></span>
+                    <span class="side-row-right">
+                        <span class="ha-status" id="haLightStatus">Not connected</span>
+                        <button class="ha-switch ha-btn ha-ctl" id="haLightToggle" aria-pressed="false" aria-label="Turn the light on or off" data-tag="Home Assistant" data-title="Turn the light on or off" data-desc="Press OK to switch the light."><span></span></button>
+                    </span>
+                </div>
+                <div class="ha-body">
+                    <div class="swatches">
+                        <button class="ha-btn ha-ctl" data-rgb="255,196,137" style="background:#FFD9A0" aria-label="Warm white" data-tag="Home Assistant" data-title="Warm white" data-desc="Change the light color."></button>
+                        <button class="ha-btn ha-ctl" data-rgb="225,236,255" style="background:#E6F0FF" aria-label="Cool white" data-tag="Home Assistant" data-title="Cool white" data-desc="Change the light color."></button>
+                        <button class="ha-btn ha-ctl" data-rgb="139,92,246" style="background:#8B5CF6" aria-label="Purple" data-tag="Home Assistant" data-title="Purple" data-desc="Change the light color."></button>
+                        <button class="ha-btn ha-ctl" data-rgb="59,130,246" style="background:#3B82F6" aria-label="Blue" data-tag="Home Assistant" data-title="Blue" data-desc="Change the light color."></button>
+                        <button class="ha-btn ha-ctl" data-rgb="239,68,68" style="background:#EF4444" aria-label="Red" data-tag="Home Assistant" data-title="Red" data-desc="Change the light color."></button>
+                    </div>
+                    <div class="meter">
+                        <b>Brightness</b>
+                        <button class="step-btn ha-btn ha-ctl" data-step="-10" aria-label="Dimmer" data-tag="Home Assistant" data-title="Dimmer" data-desc="Lower the brightness by 10%.">−</button>
+                        <i><u id="haBrightBar"></u></i>
+                        <button class="step-btn ha-btn ha-ctl" data-step="10" aria-label="Brighter" data-tag="Home Assistant" data-title="Brighter" data-desc="Raise the brightness by 10%.">+</button>
+                        <em id="haBrightVal">—</em>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-card" id="haServerCard">
+                <div class="side-row">
+                    <span class="side-title"><svg viewBox="0 0 24 24" class="side-icon" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>Home server</span></span>
+                    <span class="ha-status" id="haServerStatus">Not connected</span>
+                </div>
+                <div class="ha-body">
+                    <div class="meter"><b>CPU</b><i><u id="haCpuBar"></u></i><em id="haCpuVal">—</em></div>
+                    <div class="meter"><b>RAM</b><i><u id="haRamBar"></u></i><em id="haRamVal">—</em></div>
+                    <div class="meter"><b>Disk</b><i><u id="haDiskBar"></u></i><em id="haDiskVal">—</em></div>
+                </div>
+            </div>
+
+            <div class="ha-hint" id="haHint">Connect Home Assistant in Customize to turn these cards on.</div>
+        </aside>
+        </div>
     </div>
 
     <!-- Customize Shelf & Settings Modal -->
@@ -1111,6 +1369,10 @@
                 <div class="modal-section-title">3. Preferences & Display</div>
                 <div class="settings-row">
                     <div class="field-group">
+                        <label>Your name (optional)</label>
+                        <input type="text" class="field-input modal-nav" id="cfgUserName" maxlength="24" placeholder="e.g. Ana">
+                    </div>
+                    <div class="field-group">
                         <label>City Name (or leave Auto)</label>
                         <input type="text" class="field-input modal-nav" id="cfgCity" placeholder="e.g. Sao Paulo, Lisbon, NYC">
                     </div>
@@ -1121,6 +1383,7 @@
                             <option value="night">Deep Midnight (Default)</option>
                             <option value="oled">Pure OLED Black</option>
                             <option value="day">Daylight Blue</option>
+                            <option value="light">Light</option>
                         </select>
                     </div>
                     <div class="field-group">
@@ -1168,6 +1431,40 @@
                     <div class="field-group" style="grid-column: span 2;">
                         <label>TMDB API Key (Optional)</label>
                         <input type="text" class="field-input modal-nav" id="cfgTmdbKey" placeholder="Optional for TMDB Trending">
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="modal-section-title">4. Home Assistant</div>
+                <div class="settings-row">
+                    <div class="field-group" style="grid-column: span 2;">
+                        <label>Address (with http:// and port)</label>
+                        <input type="text" class="field-input modal-nav" id="cfgHaUrl" placeholder="e.g. http://192.168.0.10:8123">
+                    </div>
+                    <div class="field-group" style="grid-column: span 2;">
+                        <label>Long-lived access token</label>
+                        <input type="password" class="field-input modal-nav" id="cfgHaToken" placeholder="Profile → Security → Long-lived access tokens">
+                    </div>
+                    <div class="field-group">
+                        <label>Light entity</label>
+                        <input type="text" class="field-input modal-nav" id="cfgHaLight" placeholder="e.g. light.bedroom">
+                    </div>
+                    <div class="field-group">
+                        <label>Light name on screen</label>
+                        <input type="text" class="field-input modal-nav" id="cfgHaLightName" maxlength="24" placeholder="e.g. Bedroom light">
+                    </div>
+                    <div class="field-group">
+                        <label>CPU sensor (optional)</label>
+                        <input type="text" class="field-input modal-nav" id="cfgHaCpu" placeholder="e.g. sensor.processor_use">
+                    </div>
+                    <div class="field-group">
+                        <label>RAM sensor (optional)</label>
+                        <input type="text" class="field-input modal-nav" id="cfgHaRam" placeholder="e.g. sensor.memory_use_percent">
+                    </div>
+                    <div class="field-group">
+                        <label>Disk sensor (optional)</label>
+                        <input type="text" class="field-input modal-nav" id="cfgHaDisk" placeholder="e.g. sensor.disk_use_percent">
                     </div>
                 </div>
             </div>
@@ -1398,6 +1695,14 @@
             favorites: JSON.parse(localStorage.getItem('fmtv_favorites') || 'null') || DEFAULT_FAVORITES.slice(),
             hdmiDevices: readDeviceChoices(),
             city: localStorage.getItem('fmtv_city') || '',
+            userName: localStorage.getItem('fmtv_user_name') || '',
+            haUrl: localStorage.getItem('fmtv_ha_url') || '',
+            haToken: localStorage.getItem('fmtv_ha_token') || '',
+            haLight: localStorage.getItem('fmtv_ha_light') || '',
+            haLightName: localStorage.getItem('fmtv_ha_light_name') || '',
+            haCpu: localStorage.getItem('fmtv_ha_cpu') || '',
+            haRam: localStorage.getItem('fmtv_ha_ram') || '',
+            haDisk: localStorage.getItem('fmtv_ha_disk') || '',
             lat: parseFloat(localStorage.getItem('fmtv_lat') || '0'),
             lon: parseFloat(localStorage.getItem('fmtv_lon') || '0'),
             theme: localStorage.getItem('fmtv_theme') || 'auto',
@@ -1424,6 +1729,25 @@
 
         var I18N = {
             pt: {
+                'Address (with http:// and port)': 'Endereço (com http:// e a porta)', 'Long-lived access token': 'Token de acesso de longa duração',
+                'Profile → Security → Long-lived access tokens': 'Perfil → Segurança → Tokens de acesso de longa duração',
+                'Light entity': 'Entidade da luz', 'Light name on screen': 'Nome da luz na tela', 'e.g. light.bedroom': 'ex.: light.quarto', 'e.g. Bedroom light': 'ex.: Luz do quarto',
+                'CPU sensor (optional)': 'Sensor de CPU (opcional)', 'RAM sensor (optional)': 'Sensor de RAM (opcional)', 'Disk sensor (optional)': 'Sensor de disco (opcional)',
+                'e.g. http://192.168.0.10:8123': 'ex.: http://192.168.0.10:8123',
+                'Light on': 'Ligada', 'Light off': 'Desligada', 'Server online': 'Online', 'No connection': 'Sem conexão', 'Set the light': 'Defina a luz', 'Set the sensors': 'Defina os sensores',
+                'Could not reach Home Assistant. Check the address and token.': 'Não consegui falar com o Home Assistant. Confira o endereço e o token.',
+                'Connect Home Assistant in Customize to turn these cards on.': 'Conecte o Home Assistant em Personalizar para ativar estes cards.',
+                'Turn the light on or off': 'Ligar ou desligar a luz', 'Press OK to switch the light.': 'Aperte OK para ligar ou desligar.',
+                'Change the light color.': 'Muda a cor da luz.', 'Warm white': 'Branco quente', 'Cool white': 'Branco frio', 'Purple': 'Roxo', 'Blue': 'Azul', 'Red': 'Vermelho',
+                'Dimmer': 'Menos brilho', 'Brighter': 'Mais brilho', 'Lower the brightness by 10%.': 'Diminui o brilho em 10%.', 'Raise the brightness by 10%.': 'Aumenta o brilho em 10%.',
+                'Bedroom light': 'Luz do quarto', 'Not connected': 'Não conectado', 'Home server': 'Servidor', 'Quick scenes': 'Cenas rápidas',
+                'Brightness': 'Brilho', 'Disk': 'Disco', 'Movie mode': 'Modo cinema', 'Good night': 'Boa noite', 'Wake PC': 'Ligar PC',
+                'Connect Home Assistant to turn these cards on.': 'Conecte o Home Assistant para ativar estes cards.',
+                'Welcome': 'Seja bem-vindo', 'Welcome, %s': 'Seja bem-vindo, %s', 'Your name (optional)': 'Seu nome (opcional)', 'e.g. Ana': 'ex.: Ana',
+                'Good morning': 'Bom dia', 'Good afternoon': 'Boa tarde', 'Good evening': 'Boa noite',
+                'Light': 'Claro', 'Dark': 'Escuro', 'Theme': 'Tema', 'Switch theme': 'Trocar tema',
+                'Toggle between the light and dark themes.': 'Alterna entre o tema claro e o escuro.',
+                'Add app': 'Adicionar app', 'Open the LG Content Store to download new apps.': 'Abra a LG Content Store para baixar novos apps.',
                 '⚙️ Customize': '⚙️ Personalizar', 'Favorite Apps': 'Apps Favoritos', 'Reorder': 'Reordenar', 'Done': 'Concluir', 'Cancel': 'Cancelar',
                 'Trending This Week': 'Em Alta na Semana', 'Movies': 'Filmes', 'Shows': 'Séries',
                 'Customize Free My TV': 'Personalizar o Free My TV', 'Press BACK or ESC to close': 'Pressione VOLTAR ou ESC para fechar',
@@ -1765,6 +2089,9 @@
                 timeStr = pad2(rawHours) + ':' + minutes;
             }
             document.getElementById('clockText').textContent = timeStr;
+            var greet = rawHours >= 5 && rawHours < 12 ? 'Good morning' : (rawHours >= 12 && rawHours < 18 ? 'Good afternoon' : 'Good evening');
+            document.getElementById('greeting').textContent = (rawHours >= 6 && rawHours < 18 ? '☀️ ' : '🌙 ') + t(greet);
+            document.getElementById('welcomeText').textContent = state.userName ? t('Welcome, %s', state.userName) : t('Welcome');
 
             var opts = { weekday: 'short', month: 'short', day: 'numeric' };
             var dateStr = now.toLocaleDateString(LANG_LOCALES[currentLang()], opts);
@@ -1802,12 +2129,22 @@
         }
 
         // --- Theme Engine ---
+        function updateThemeToggle() {
+            var label = document.getElementById('themeToggleLabel');
+            if (label) label.textContent = state.theme === 'light' ? '🌙 ' + t('Dark') : '☀️ ' + t('Light');
+        }
+
         function applyTheme() {
-            document.body.classList.remove('theme-day', 'theme-sunset', 'theme-oled');
-            document.documentElement.classList.remove('theme-day', 'theme-sunset', 'theme-oled');
+            document.body.classList.remove('theme-day', 'theme-sunset', 'theme-oled', 'theme-light');
+            document.documentElement.classList.remove('theme-day', 'theme-sunset', 'theme-oled', 'theme-light');
             var badge = document.getElementById('themeBadge');
             var perfSuffix = state.perfMode === 'high' ? ' ⚡' : '';
-            if (state.theme === 'oled') {
+            updateThemeToggle();
+            if (state.theme === 'light') {
+                document.body.classList.add('theme-light');
+                document.documentElement.classList.add('theme-light');
+                badge.textContent = t('Light') + perfSuffix;
+            } else if (state.theme === 'oled') {
                 document.body.classList.add('theme-oled');
                 document.documentElement.classList.add('theme-oled');
                 badge.textContent = t('OLED Zero • 60 FPS') + perfSuffix;
@@ -1844,6 +2181,25 @@
         // missing fetch() global, since both are absent on the Chromium 38
         // engine LG ships on webOS 3.x - either would otherwise throw
         // synchronously and abort the rest of the boot sequence below it.
+        // Próximas horas no card de clima do painel lateral (reaproveita a previsão da gaveta).
+        function renderSideHours() {
+            var box = document.getElementById('weatherHours');
+            if (!box) return;
+            box.innerHTML = '';
+            (state.hourlyForecast || []).slice(1, 5).forEach(function(h) {
+                var wmo = WMO_CODES[h.code] || ['⛅', 'Fair'];
+                var cell = document.createElement('div');
+                cell.className = 'weather-hour';
+                [['wh-time', h.hour], ['wh-icon', wmo[0]], ['wh-temp', h.temp + '°']].forEach(function(part) {
+                    var el = document.createElement('span');
+                    el.className = part[0];
+                    el.textContent = part[1];
+                    cell.appendChild(el);
+                });
+                box.appendChild(cell);
+            });
+        }
+
         function fetchWeather() {
             if (typeof fetch !== 'function') {
                 document.getElementById('weatherText').textContent = '22°C • ' + t('Clear');
@@ -1915,6 +2271,8 @@
 
                         document.getElementById('weatherIcon').textContent = isDay ? wmo[0] : '🌙';
                         document.getElementById('weatherText').textContent = temp + '°C • ' + t(wmo[1]);
+                        document.getElementById('weatherTemp').textContent = temp + '°';
+                        document.getElementById('weatherCond').textContent = t(wmo[1]);
 
                         var sunsetStr = '';
                         if (data.daily) {
@@ -1949,6 +2307,7 @@
                     }
 
                     renderDrawerForecast();
+                    renderSideHours();
                 })
                 .catch(function(err) {
                     document.getElementById('weatherText').textContent = '22°C • ' + t('Clear');
@@ -1986,7 +2345,7 @@
                     .then(function(res) { return res.json(); })
                     .then(function(data) {
                         if (data.results && data.results.length >= 4 && tab === state.picksTab) {
-                            var results = data.results.slice(0, 4);
+                            var results = data.results.slice(0, 8);
                             var items = results.map(function(item) {
                                 var title = item.title || item.name || 'Trending';
                                 var score = item.vote_average ? item.vote_average.toFixed(1) + '★' : 'Hot';
@@ -2053,7 +2412,7 @@
                                     var topShows = shows
                                         .filter(function(s) { return s.rating && s.rating.average >= 8.4 && s.image && s.image.medium; })
                                         .sort(function() { return 0.5 - Math.random(); })
-                                        .slice(0, 4)
+                                        .slice(0, 8)
                                         .map(function(s) {
                                             var cleanSummary = (s.summary || '').replace(/<[^>]*>/g, '');
                                             var genre = (s.genres && s.genres[0]) || t('Series');
@@ -2068,7 +2427,7 @@
                                                 color: '#0a84ff'
                                             };
                                         });
-                                    if (topShows.length === 4) {
+                                    if (topShows.length >= 4) {
                                         badge.textContent = t('Live Popular Feed');
                                         renderPicks(topShows);
                                         return true;
@@ -2201,7 +2560,7 @@
             else contentTarget = '';
             if (shelfEdit || pendingLaunch) return; // Ignore repeated remote presses while a request is pending.
             var app = arrFind(state.catalog, function(item) { return item.id === appId; });
-            var title = app ? (devicePreset(app, state.hdmiDevices).title || app.title) : appId;
+            var title = app ? (devicePreset(app, state.hdmiDevices).title || app.title) : (appId === STORE_APP_ID ? 'LG Content Store' : appId);
             if (!window.webOS || !window.webOS.service || typeof window.webOS.service.request !== 'function') {
                 showToast(t('Open %s on your LG TV. Launching is unavailable in this preview.', title), 5000);
                 return;
@@ -2265,6 +2624,9 @@
         }
 
         // --- Render App Shelf & Trending Row ---
+        // LG Content Store (webOS 4+). Se não abrir na sua TV, troque este id.
+        var STORE_APP_ID = 'com.webos.app.discovery';
+
         function renderAppsShelf() {
             var grid = document.getElementById('appsGrid');
             grid.innerHTML = '';
@@ -2278,7 +2640,7 @@
                 var device = devicePreset(app, state.hdmiDevices);
                 var title = device.title || app.title;
                 var btn = document.createElement('button');
-                btn.className = 'app-tile nav-item' + (movingTileId === app.id ? ' moving' : '');
+                btn.className = 'app-tile nav-item' + (isHDMI(app) ? ' show-label' : '') + (movingTileId === app.id ? ' moving' : '');
                 if (shelfEdit) btn.setAttribute('aria-pressed', String(movingTileId === app.id));
                 btn.dataset.id = app.id;
                 btn.dataset.tag = app.tag;
@@ -2327,6 +2689,26 @@
                 grid.appendChild(btn);
             });
 
+            if (!shelfEdit) {
+                var addBtn = document.createElement('button');
+                addBtn.className = 'app-tile add-tile nav-item';
+                addBtn.dataset.tag = 'LG Content Store';
+                addBtn.dataset.title = 'Add app';
+                addBtn.dataset.desc = 'Open the LG Content Store to download new apps.';
+                addBtn.setAttribute('aria-label', t('Add app'));
+                var addIcon = document.createElement('div');
+                addIcon.className = 'app-icon';
+                addIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+                var addLabel = document.createElement('div');
+                addLabel.className = 'app-label';
+                addLabel.textContent = t('Add app');
+                addBtn.appendChild(addIcon);
+                addBtn.appendChild(addLabel);
+                addBtn.addEventListener('mouseenter', function() { setMainFocus(addBtn); });
+                addBtn.addEventListener('click', function() { launchApp(STORE_APP_ID); });
+                grid.appendChild(addBtn);
+            }
+
             document.getElementById('shelfCountHint').textContent = shelfEdit ? (movingTileId ? t('← / → Move • OK Place • Back Cancel') : t('Select a tile • OK Pick up • Done to save')) : t('%s Apps • Instant Launch', favItems.length);
             refreshMainNavList();
         }
@@ -2355,6 +2737,7 @@
                 // Poster URLs come from third-party APIs, so only plain https URLs may enter the CSS url().
                 if (pick.poster && /^https:\/\/[^\s"'()\\]+$/.test(pick.poster)) {
                     poster.style.backgroundImage = "url('" + pick.poster + "')";
+                    card.dataset.poster = pick.poster;
                 }
 
                 // Pick text comes from TMDB/TVMaze (TVMaze is community-edited), so it is set as text, never HTML.
@@ -2457,6 +2840,16 @@
             heroTitle.textContent = t(item.dataset.title || '');
             heroDesc.textContent = t(item.dataset.desc || '');
 
+            var heroArt = document.getElementById('heroArt');
+            if (heroArt) {
+                if (item.dataset.poster) {
+                    heroArt.style.backgroundImage = "url('" + item.dataset.poster + "')";
+                    heroArt.classList.add('show');
+                } else {
+                    heroArt.classList.remove('show');
+                }
+            }
+
             var color = item.dataset.color || '#0a84ff';
             if (state.perfMode !== 'high') {
                 ambientGlow.style.background = 'radial-gradient(circle, ' + color + '35 0%, rgba(0,0,0,0) 70%)';
@@ -2514,6 +2907,14 @@
             tempDevices = shallowClone(state.hdmiDevices);
             renderHDMIOptions();
             document.getElementById('cfgCity').value = state.city;
+            document.getElementById('cfgUserName').value = state.userName;
+            document.getElementById('cfgHaUrl').value = state.haUrl;
+            document.getElementById('cfgHaToken').value = state.haToken;
+            document.getElementById('cfgHaLight').value = state.haLight;
+            document.getElementById('cfgHaLightName').value = state.haLightName;
+            document.getElementById('cfgHaCpu').value = state.haCpu;
+            document.getElementById('cfgHaRam').value = state.haRam;
+            document.getElementById('cfgHaDisk').value = state.haDisk;
             document.getElementById('cfgTheme').value = state.theme;
             document.getElementById('cfgClockFormat').value = state.clockFormat;
             document.getElementById('cfgPerfMode').value = state.perfMode;
@@ -2601,6 +3002,21 @@
             modalIndex = modalNavItems.indexOf(el);
         }
 
+        document.getElementById('themeToggleBtn').addEventListener('click', function() {
+            if (state.theme === 'light') {
+                var previous = 'auto';
+                try { previous = localStorage.getItem('fmtv_theme_dark') || 'auto'; } catch (e) {}
+                state.theme = previous;
+            } else {
+                try { localStorage.setItem('fmtv_theme_dark', state.theme); } catch (e) {}
+                state.theme = 'light';
+            }
+            try { localStorage.setItem('fmtv_theme', state.theme); } catch (e) {}
+            applyTheme();
+        });
+        document.getElementById('themeToggleBtn').addEventListener('mouseenter', function() {
+            setMainFocus(document.getElementById('themeToggleBtn'));
+        });
         document.getElementById('customizeBtn').addEventListener('click', openSettingsModal);
         document.getElementById('customizeBtn').addEventListener('mouseenter', function() {
             setMainFocus(document.getElementById('customizeBtn'));
@@ -2722,6 +3138,7 @@
             tempDevices = {};
             renderHDMIOptions();
             document.getElementById('cfgCity').value = '';
+            document.getElementById('cfgUserName').value = '';
             document.getElementById('cfgTheme').value = 'auto';
             document.getElementById('cfgClockFormat').value = '24h';
             document.getElementById('cfgPerfMode').value = 'standard';
@@ -2739,6 +3156,26 @@
             state.hdmiDevices = shallowClone(tempDevices);
             localStorage.setItem('fmtv_hdmi_devices', JSON.stringify(state.hdmiDevices));
             state.city = document.getElementById('cfgCity').value.trim();
+            state.userName = document.getElementById('cfgUserName').value.trim().slice(0, 24);
+            try { localStorage.setItem('fmtv_user_name', state.userName); } catch (e) {}
+            state.haUrl = document.getElementById('cfgHaUrl').value.trim();
+            state.haToken = document.getElementById('cfgHaToken').value.trim();
+            state.haLight = document.getElementById('cfgHaLight').value.trim();
+            state.haLightName = document.getElementById('cfgHaLightName').value.trim();
+            state.haCpu = document.getElementById('cfgHaCpu').value.trim();
+            state.haRam = document.getElementById('cfgHaRam').value.trim();
+            state.haDisk = document.getElementById('cfgHaDisk').value.trim();
+            try {
+                localStorage.setItem('fmtv_ha_url', state.haUrl);
+                localStorage.setItem('fmtv_ha_token', state.haToken);
+                localStorage.setItem('fmtv_ha_light', state.haLight);
+                localStorage.setItem('fmtv_ha_light_name', state.haLightName);
+                localStorage.setItem('fmtv_ha_cpu', state.haCpu);
+                localStorage.setItem('fmtv_ha_ram', state.haRam);
+                localStorage.setItem('fmtv_ha_disk', state.haDisk);
+            } catch (e) {}
+            haRefresh(true);
+            updateClock();
             state.theme = document.getElementById('cfgTheme').value;
             state.clockFormat = document.getElementById('cfgClockFormat').value;
             state.perfMode = document.getElementById('cfgPerfMode').value;
@@ -2867,6 +3304,144 @@
             }
         });
 
+
+        // --- Home Assistant (luz e servidor no painel lateral) ---
+        // Fala direto com a API REST do Home Assistant na rede de casa.
+        // O token fica só no armazenamento local da TV.
+        var HA_ENTITY_RE = /^[a-z_]+\.[a-z0-9_]+$/;
+        var haErrorShown = false;
+
+        function haConfigured() {
+            return !!(state.haUrl && state.haToken && /^https?:\/\/[^\s]+$/.test(state.haUrl));
+        }
+
+        function haRequest(method, path, body) {
+            var base = state.haUrl.replace(/\/+$/, '');
+            return fetch(base + path, {
+                method: method,
+                headers: { 'Authorization': 'Bearer ' + state.haToken, 'Content-Type': 'application/json' },
+                body: body ? JSON.stringify(body) : undefined
+            }).then(function(res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            });
+        }
+
+        function haGetState(entity) {
+            if (!HA_ENTITY_RE.test(entity || '')) return Promise.resolve(null);
+            return haRequest('GET', '/api/states/' + entity);
+        }
+
+        function haSetCardMode(card, mode) {
+            card.classList.remove('ha-on', 'ha-off', 'ha-error');
+            if (mode) card.classList.add(mode);
+        }
+
+        function haSetControlsEnabled(enabled) {
+            toArray(document.querySelectorAll('.ha-ctl')).forEach(function(el) {
+                if (enabled) el.classList.add('nav-item');
+                else el.classList.remove('nav-item', 'focused');
+                el.disabled = !enabled;
+            });
+        }
+
+        function haMeter(barId, valId, entityState) {
+            var bar = document.getElementById(barId);
+            var val = document.getElementById(valId);
+            if (!entityState) { bar.style.width = '0'; val.textContent = '—'; return; }
+            var num = parseFloat(entityState.state);
+            var unit = (entityState.attributes && entityState.attributes.unit_of_measurement) || '';
+            if (isNaN(num)) { bar.style.width = '0'; val.textContent = '—'; return; }
+            val.textContent = Math.round(num) + (unit === '%' ? '%' : (unit ? ' ' + unit : ''));
+            var pct = unit === '%' ? Math.max(0, Math.min(100, num)) : 0;
+            bar.style.width = pct + '%';
+            if (pct >= 85) bar.classList.add('warn'); else bar.classList.remove('warn');
+        }
+
+        function haRefresh(fromSave) {
+            var lightCard = document.getElementById('haLightCard');
+            var serverCard = document.getElementById('haServerCard');
+            var hint = document.getElementById('haHint');
+            document.getElementById('haLightName').textContent = state.haLightName || t('Bedroom light');
+
+            if (!haConfigured() || typeof fetch !== 'function') {
+                haSetCardMode(lightCard, null);
+                haSetCardMode(serverCard, null);
+                document.getElementById('haLightStatus').textContent = t('Not connected');
+                document.getElementById('haServerStatus').textContent = t('Not connected');
+                hint.style.display = '';
+                var wasEnabled = !!document.querySelector('.ha-ctl.nav-item');
+                haSetControlsEnabled(false);
+                if (wasEnabled) refreshMainNavList();
+                return;
+            }
+            hint.style.display = 'none';
+            var hadControls = !!document.querySelector('.ha-ctl.nav-item');
+
+            haGetState(state.haLight).then(function(light) {
+                if (!light) {
+                    haSetCardMode(lightCard, null);
+                    document.getElementById('haLightStatus').textContent = t('Set the light');
+                    haSetControlsEnabled(false);
+                    return;
+                }
+                var on = light.state === 'on';
+                haSetCardMode(lightCard, on ? 'ha-on' : 'ha-off');
+                haSetControlsEnabled(true);
+                document.getElementById('haLightStatus').textContent = on ? t('Light on') : t('Light off');
+                document.getElementById('haLightToggle').setAttribute('aria-pressed', String(on));
+                var b = light.attributes && typeof light.attributes.brightness === 'number' ? Math.round(light.attributes.brightness / 2.55) : (on ? 100 : 0);
+                document.getElementById('haBrightBar').style.width = (on ? b : 0) + '%';
+                document.getElementById('haBrightVal').textContent = on ? b + '%' : '—';
+                haErrorShown = false;
+            }).catch(function() {
+                haSetCardMode(lightCard, 'ha-error');
+                document.getElementById('haLightStatus').textContent = t('No connection');
+                haSetControlsEnabled(false);
+                if (!haErrorShown || fromSave) { showToast(t('Could not reach Home Assistant. Check the address and token.'), 5000); haErrorShown = true; }
+            }).then(function() {
+                if (hadControls !== !!document.querySelector('.ha-ctl.nav-item')) refreshMainNavList();
+            });
+
+            var sensors = [['haCpuBar', 'haCpuVal', state.haCpu], ['haRamBar', 'haRamVal', state.haRam], ['haDiskBar', 'haDiskVal', state.haDisk]];
+            if (!state.haCpu && !state.haRam && !state.haDisk) {
+                haSetCardMode(serverCard, null);
+                document.getElementById('haServerStatus').textContent = t('Set the sensors');
+                return;
+            }
+            Promise.all(sensors.map(function(sn) { return haGetState(sn[2]).catch(function() { return null; }); })).then(function(results) {
+                var any = false;
+                results.forEach(function(r, i) { haMeter(sensors[i][0], sensors[i][1], r); if (r) any = true; });
+                haSetCardMode(serverCard, any ? 'ha-on' : 'ha-error');
+                document.getElementById('haServerStatus').textContent = any ? t('Server online') : t('No connection');
+            });
+        }
+
+        function haCallLight(service, extra) {
+            if (!haConfigured() || !HA_ENTITY_RE.test(state.haLight)) return;
+            var body = { entity_id: state.haLight };
+            for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) body[k] = extra[k];
+            haRequest('POST', '/api/services/light/' + service, body)
+                .then(function() { setTimeout(haRefresh, 500); })
+                .catch(function() { showToast(t('Could not reach Home Assistant. Check the address and token.'), 5000); });
+        }
+
+        document.getElementById('haLightToggle').addEventListener('click', function() { haCallLight('toggle', {}); });
+        toArray(document.querySelectorAll('.swatches .ha-ctl')).forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var rgb = btn.dataset.rgb.split(',').map(function(n) { return parseInt(n, 10); });
+                haCallLight('turn_on', { rgb_color: rgb });
+            });
+        });
+        toArray(document.querySelectorAll('.step-btn.ha-ctl')).forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                haCallLight('turn_on', { brightness_step_pct: parseInt(btn.dataset.step, 10) });
+            });
+        });
+        toArray(document.querySelectorAll('.ha-ctl')).forEach(function(btn) {
+            btn.addEventListener('mouseenter', function() { if (btn.classList.contains('nav-item')) setMainFocus(btn); });
+        });
+
         // --- Boot Sequence ---
         document.getElementById('appVersion').textContent = 'Free My TV v' + APP_VERSION;
         applyStaticTranslations();
@@ -2878,6 +3453,8 @@
         fetchWeather();
         fetchTrendingPicks();
         discoverTVApps();
+        haRefresh();
+        setInterval(haRefresh, 30 * 1000);
         // Refresh weather & picks every 30 mins
         setInterval(fetchWeather, 30 * 60 * 1000);
         setInterval(fetchTrendingPicks, 60 * 60 * 1000);
